@@ -1,0 +1,6 @@
+{
+    "apiURL": "https://rama.kambala.co.in/NorenWClientWeb/",
+    "secretCode": "iqpr4dqb5A3ZyRbsZ2JScsLJVuDeSglUfFqomyrEWf1tluH43SCDTihC3oJiGTb9",
+    "clientId": "TESTINV1_U",
+    "OAuthUrl": "https://rama.kambala.co.in/NorenWeb2.0/authorize/oauth?client_id=TESTINV1_U"
+}
