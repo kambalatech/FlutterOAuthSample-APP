@@ -5,14 +5,16 @@ import 'package:flutter/services.dart';
 
 import 'package:webview_flutter/webview_flutter.dart';
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key});
+import 'show_session.dart';
+
+class Initauth extends StatefulWidget {
+  const Initauth({super.key});
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
+  State<Initauth> createState() => _InitauthState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
+class _InitauthState extends State<Initauth> {
   WebViewController? _controller;
 
   @override
@@ -30,24 +32,6 @@ class _MyHomePageState extends State<MyHomePage> {
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
         NavigationDelegate(
-          onProgress: (int progress) {
-            debugPrint('WebView is loading (progress : $progress%)');
-          },
-          onPageStarted: (String url) {
-            debugPrint('Page started loading: $url');
-          },
-          onPageFinished: (String url) {
-            debugPrint('Page finished loading: $url');
-          },
-          onWebResourceError: (WebResourceError error) {
-            debugPrint('''
-Page resource error:
-  code: ${error.errorCode}
-  description: ${error.description}
-  errorType: ${error.errorType}
-  isForMainFrame: ${error.isForMainFrame}
-          ''');
-          },
           onNavigationRequest: (NavigationRequest request) {
             Uri url = Uri.parse(request.url);
             if (url.hasQuery) {
@@ -57,19 +41,16 @@ Page resource error:
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('Code generated successfully.')),
                 );
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ShowSession(code: code),
+                  ),
+                );
                 return NavigationDecision.prevent;
               }
             }
             return NavigationDecision.navigate;
-          },
-          onHttpError: (HttpResponseError error) {
-            debugPrint('Error occurred on page: ${error.response?.statusCode}');
-          },
-          onUrlChange: (UrlChange change) {
-            debugPrint('url change to ${change.url}');
-          },
-          onHttpAuthRequest: (HttpAuthRequest request) {
-            // openDialog(request);
           },
         ),
       )

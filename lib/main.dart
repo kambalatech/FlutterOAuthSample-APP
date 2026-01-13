@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:oauth_sample_app/services/locator.dart';
 
-import 'homepage.dart';
+import 'pages/init_auth.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const MyHomePage(),
+      home: const Initauth(),
     );
   }
 }
